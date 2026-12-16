@@ -37,7 +37,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" | "forgot"
       <input required type="email" placeholder="Work email" value={email} onChange={(e) => setEmail(e.target.value)} />
       {mode !== "forgot" && <input required type="password" minLength={8} placeholder="Password (8+ characters)" value={password} onChange={(e) => setPassword(e.target.value)} />}
       {err && <p role="alert" className="text-sm text-red-600">{err}</p>}{msg && <p className="text-sm text-green-700">{msg}</p>}
-      <button disabled={busy} className="btn btn-dark">{busy ? "Please wait…" : title}</button>
+      <button disabled={busy} className="btn btn-primary">{busy ? "Please wait…" : title}</button>
       <div className="text-sm text-slate-600 flex justify-between">
         {mode === "login" && <><Link className="text-brand" href="/forgot-password">Forgot password?</Link><Link className="text-brand" href="/signup">Create account</Link></>}
         {mode === "signup" && <span>Have an account? <Link className="text-brand" href="/login">Sign in</Link></span>}

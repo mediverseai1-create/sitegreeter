@@ -5,15 +5,15 @@ export const metadata = { title: "Pricing" };
 export default function Pricing() {
   return (
     <main>
-      <section className="hero-bg text-white text-center py-20 px-6"><h1 className="text-5xl font-bold">Pricing</h1><p className="mt-4 text-white/75 text-lg">Start free. Upgrade when Gia is booking meetings.</p></section>
+      <section className="hero-bg text-center pt-20 pb-24 px-6"><h1 className="text-5xl font-bold">Pricing</h1><p className="mt-4 text-lg">Start free. Upgrade when Gia is booking meetings.</p></section>
       <section className="mx-auto max-w-7xl px-6 py-20 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {plans.map((p) => (
           <div key={p.id} className={`card p-7 flex flex-col ${p.popular ? "ring-2 ring-brand" : ""}`}>
             {p.popular && <span className="eyebrow mb-2">Most popular</span>}
-            <h3 className="text-xl font-bold">{p.name}</h3><div className="mt-2"><span className="text-4xl font-bold">{p.price}</span><span className="text-slate-500">{p.per}</span></div>
+            <h3 className="text-4xl font-bold">{p.name}</h3><div className="mt-2"><span className="text-4xl font-bold">{p.price}</span><span className="text-slate-500">{p.per}</span></div>
             <p className="text-sm text-slate-600 mt-2">{p.blurb}</p>
             <ul className="mt-5 space-y-2 text-sm flex-1">{p.features.map((f) => <li key={f}>✓ {f}</li>)}</ul>
-            <Link href={p.id === "free" ? "/signup" : `/signup?plan=${p.id}`} className={`btn mt-6 ${p.popular ? "btn-primary" : "btn-dark"}`}>{p.id === "free" ? "Start free" : `Choose ${p.name}`}</Link>
+            <Link href={p.id === "free" ? "/signup" : `/signup?plan=${p.id}`} className={`btn mt-6 btn-primary`}>{p.id === "free" ? "Start free" : `Choose ${p.name}`}</Link>
           </div>))}
       </section>
       <section className="bg-mist py-16"><div className="mx-auto max-w-5xl px-6">

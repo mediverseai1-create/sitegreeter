@@ -13,9 +13,12 @@ const cols: [string, [string, string][]][] = [
 export default function Footer() {
   return (
     <footer className="bg-ink text-white/80">
+      <div className="mx-auto max-w-7xl px-6 pt-16">
+        <div className="grad-deep rounded-xl p-8 flex flex-wrap items-center justify-between gap-6 text-white"><span className="font-display text-3xl font-bold">Gia is ready to greet your next visitor.</span><Link href="/signup" className="btn btn-mint">Start free</Link></div>
+      </div>
       <div className="mx-auto max-w-7xl px-6 py-16 grid gap-10 md:grid-cols-6">
         {cols.map(([h, items]) => (
-          <div key={h}><div className="text-xs uppercase tracking-widest text-cyan mb-4">{h}</div>
+          <div key={h}><div className="text-xs uppercase tracking-widest text-white font-bold mb-4">{h}</div>
             <ul className="space-y-2 text-sm">{items.map(([l, href]) => <li key={href}><Link className="hover:text-white" href={href}>{l}</Link></li>)}</ul></div>
         ))}
       </div>
