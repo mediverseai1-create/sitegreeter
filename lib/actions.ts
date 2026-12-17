@@ -59,7 +59,7 @@ export async function draftFollowUp(fd: FormData) {
   const allow = await aiAllowed(sb, user.id); if (!allow.ok) redirect("/dashboard/emails?err=Monthly+AI+limit+reached.+Upgrade+in+Billing.");
   const { data: conv } = await sb.from("conversations").select("transcript,summary").eq("lead_id", id).order("created_at", { ascending: false }).limit(1).maybeSingle();
   const turns: Turn[] = (conv?.transcript as Turn[] | undefined)?.length ? (conv!.transcript as Turn[]) : [{ role: "user", text: `No conversation yet. Lead: ${lead.name}${lead.company ? " at " + lead.company : ""}. Notes: ${lead.notes ?? "none"}` }];
-  const r = await gemini({ json: true, turns, system: `Write a short B2B follow-up email (max 110 words) to ${lead.name} from the sales team, based strictly on the conversation. Do not invent facts, prices or commitments. Plain text, no placeholders. Respond only as JSON {"subject":string,"body":string}.` });
+  const r = await gemini({ json: true, turns, system: `Write a short B2B follow-up email (max 110 words) to ${lead.name} from the sales team, based strictly on the conversation. Do not invent facts, prices or commitments. Do not mention a chat, a widget or a booking link; invite them to reply to schedule time. Sign off as \"The team\". Plain text, no placeholders. Respond only as JSON {"subject":string,"body":string}.` });
   if (!r.ok) redirect("/dashboard/emails?err=The+AI+provider+is+busy.+Try+again+in+a+moment.");
   let d: { subject?: string; body?: string } = {}; try { d = JSON.parse(r.text); } catch {}
   if (!d.subject || !d.body) redirect("/dashboard/emails?err=Could+not+draft+this+email.+Try+again.");
