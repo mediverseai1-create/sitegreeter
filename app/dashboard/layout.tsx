@@ -7,7 +7,7 @@ import { signOut } from "@/lib/actions";
 const nav = [["Overview", "/dashboard"], ["Leads", "/dashboard/leads"], ["Conversations", "/dashboard/conversations"], ["Assistant", "/dashboard/assistant"], ["Playbooks", "/dashboard/playbooks"], ["Billing", "/dashboard/billing"], ["Settings", "/dashboard/settings"]];
 export const dynamic = "force-dynamic";
 export default async function D({ children }: { children: React.ReactNode }) {
-  if (!configured()) return <main className="p-10 max-w-xl mx-auto"><h1 className="text-2xl font-bold">Supabase not configured</h1><p className="mt-2 text-slate-600">Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (see .env.example), then run supabase/schema.sql.</p></main>;
+  if (!configured()) return <main className="p-10 max-w-xl mx-auto"><h1 className="text-2xl font-bold">Workspace unavailable</h1><p className="mt-2">The workspace is temporarily unavailable. Please try again shortly.</p></main>;
   const sb = await supabaseServer(); const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect("/login");
   return (

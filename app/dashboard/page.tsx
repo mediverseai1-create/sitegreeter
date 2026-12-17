@@ -3,7 +3,7 @@ import { supabaseServer } from "@/lib/supabase";
 import { planById } from "@/lib/content";
 
 export default async function Overview() {
-  const sb = await supabaseServer(); const { data: { user } } = await sb.auth.getUser();
+  const sb = await supabaseServer(); const user = (await sb.auth.getSession()).data.session?.user; // already verified by the dashboard layout
   const since = new Date(); since.setDate(1); since.setHours(0, 0, 0, 0);
   const [{ data: prof }, leads, convs, ai, recent] = await Promise.all([
     sb.from("profiles").select("plan,full_name").eq("id", user!.id).single(),

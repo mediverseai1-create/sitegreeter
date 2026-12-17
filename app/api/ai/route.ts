@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   if (!user) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
-  if (!process.env.GEMINI_API_KEY) return NextResponse.json({ error: "AI is not configured (GEMINI_API_KEY missing)." }, { status: 503 });
+  if (!process.env.GEMINI_API_KEY) return NextResponse.json({ error: "The AI service is temporarily unavailable. Please try again shortly." }, { status: 503 });
 
   // usage limit (deterministic)
   const { data: prof } = await sb.from("profiles").select("plan").eq("id", user.id).single();

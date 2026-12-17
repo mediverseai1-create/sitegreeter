@@ -3,17 +3,18 @@ import Link from "next/link";
 import { useState } from "react";
 import Logo from "./Logo";
 import { pages } from "@/lib/content";
+import { Chevron, Close, MenuIcon } from "./Icons";
 
 const grp = (g: string) => pages.filter((p) => p.group === g);
 const menus: { label: string; cols: { h: string; items: [string, string][] }[] }[] = [
   { label: "Product", cols: [
-    { h: "Greeter agent", items: [["Gia for Marketing", "/gia-for-marketing"]] },
+    { h: "Agent", items: [["Gia for Marketing", "/gia-for-marketing"]] },
     { h: "Capabilities", items: grp("Capabilities").map((p) => [p.nav, "/" + p.slug] as [string, string]) },
     { h: "Solutions", items: grp("Solutions").map((p) => [p.nav, "/" + p.slug] as [string, string]) },
-    { h: "Platform", items: [["Platform overview", "/platform"], ["Integrations & API", "/integrations"]] },
+    { h: "Platform", items: [["Platform overview", "/platform"]] },
   ] },
-  { label: "Resources", cols: [{ h: "Learn", items: [["Blog", "/blog"], ["ROI calculator", "/roi-calculator"], ["Trust & security", "/trust"]] }] },
-  { label: "About", cols: [{ h: "Company", items: [["About us", "/about"], ["Careers", "/careers"], ["Contact", "/contact"]] }] },
+  { label: "Resources", cols: [{ h: "Learn", items: [["ROI calculator", "/roi-calculator"], ["Trust and security", "/trust"]] }] },
+  { label: "Company", cols: [{ h: "SiteGreeter", items: [["About us", "/about"]] }] },
 ];
 
 export default function Header() {
@@ -25,7 +26,7 @@ export default function Header() {
         <nav className="hidden lg:flex items-center gap-1 text-[15px]">
           {menus.map((m) => (
             <div key={m.label} className="group relative">
-              <button className="px-4 py-2 rounded-full hover:text-brand">{m.label} <span className="text-xs opacity-60">▾</span></button>
+              <button className="px-4 py-2 rounded-full hover:text-brand">{m.label} <Chevron className="inline w-3 h-3 opacity-60" /></button>
               <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition absolute left-0 top-full pt-2">
                 <div className="bg-white text-ink rounded-2xl shadow-2xl border border-line p-6 grid gap-8 min-w-[240px]" style={{ gridTemplateColumns: `repeat(${m.cols.length}, minmax(190px,1fr))` }}>
                   {m.cols.map((c) => (
@@ -36,20 +37,20 @@ export default function Header() {
               </div>
             </div>
           ))}
-          <Link className="px-4 py-2 rounded-full hover:text-brand" href="/customers">Customers</Link>
+          <Link className="px-4 py-2 rounded-full hover:text-brand" href="/outcomes">Outcomes</Link>
           <Link className="px-4 py-2 rounded-full hover:text-brand" href="/pricing">Pricing</Link>
         </nav>
         <div className="hidden lg:flex items-center gap-3">
           <Link href="/login" className="btn btn-primary">Sign in</Link>
         </div>
-        <button aria-label="Menu" className="lg:hidden text-2xl" onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
+        <button aria-label="Menu" className="lg:hidden text-2xl" onClick={() => setOpen(!open)}>{open ? <Close /> : <MenuIcon />}</button>
       </div>
       {open && (
         <div className="lg:hidden bg-white border-t border-line px-6 pb-6 max-h-[80vh] overflow-auto space-y-4">
           {menus.map((m) => m.cols.map((c) => (
             <div key={m.label + c.h}><div className="text-xs uppercase tracking-widest text-brand mt-4 mb-2">{c.h}</div>
               {c.items.map(([l, h]) => <Link key={h} onClick={() => setOpen(false)} className="block py-1.5" href={h}>{l}</Link>)}</div>)))}
-          <Link onClick={() => setOpen(false)} className="block py-1.5" href="/customers">Customers</Link>
+          <Link onClick={() => setOpen(false)} className="block py-1.5" href="/outcomes">Outcomes</Link>
           <Link onClick={() => setOpen(false)} className="block py-1.5" href="/pricing">Pricing</Link>
           <Link href="/login" className="btn btn-primary w-full">Sign in</Link>
         </div>

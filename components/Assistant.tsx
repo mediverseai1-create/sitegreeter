@@ -24,10 +24,10 @@ export default function Assistant({ playbooks }: { playbooks: { id: string; name
   return (
     <div className="card p-5 max-w-2xl">
       <select value={pb} onChange={(e) => setPb(e.target.value)} className="mb-4"><option value="">No playbook</option>{playbooks.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
-      <div className="space-y-3 min-h-48 mb-4">{msgs.length === 0 && <p className="text-slate-400 text-sm">Type as a website visitor, e.g. “Do you integrate with HubSpot?”</p>}
-        {msgs.map((m, i) => <div key={i} className={`p-3 rounded-2xl max-w-[85%] text-sm ${m.role === "user" ? "bg-brand text-white ml-auto" : "bg-mist"}`}>{m.text}</div>)}{busy && <div className="text-sm text-slate-400">Gia is typing…</div>}</div>
+      <div className="space-y-3 min-h-48 mb-4">{msgs.length === 0 && <p className="text-body text-sm">Type as a website visitor, e.g. a question about pricing or onboarding</p>}
+        {msgs.map((m, i) => <div key={i} className={`p-3 rounded-2xl max-w-[85%] text-sm ${m.role === "user" ? "bg-brand text-white ml-auto" : "bg-mist"}`}>{m.text}</div>)}{busy && <div className="text-sm text-slate-400">Gia is responding</div>}</div>
       {err && <p role="alert" className="text-sm text-red-600 mb-2">{err}</p>}{note && <p className="text-sm text-green-700 mb-2">{note}</p>}
-      <form onSubmit={send} className="flex gap-2"><input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Message as a visitor…" /><button disabled={busy} className="btn btn-dark">Send</button></form>
+      <form onSubmit={send} className="flex gap-2"><input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Message as a visitor" /><button disabled={busy} className="btn btn-dark">Send</button></form>
       {msgs.length > 1 && <button onClick={save} disabled={busy} className="btn btn-outline mt-3">Summarize & save</button>}
     </div>
   );
