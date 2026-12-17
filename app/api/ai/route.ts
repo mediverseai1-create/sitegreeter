@@ -30,13 +30,19 @@ export async function POST(req: Request) {
     score: `Score this lead from 0-100 for sales readiness. Respond ONLY as JSON {"score":number,"reason":string}.`,
     summarize: `Summarize this conversation in 2-3 sentences and list next steps. Respond ONLY as JSON {"summary":string,"next_steps":string[]}.`,
   }[action];
+  // Gemini rejects transcripts that end on a model turn, so analysis actions send the transcript as one user message.
+  const contents = action === "reply"
+    ? messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] }))
+    : [{ role: "user", parts: [{ text: messages.map((m) => `${m.role === "user" ? "Visitor" : "Gia"}: ${m.text}`).join("\n") }] }];
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })), generationConfig: action === "reply" ? {} : { responseMimeType: "application/json" } }),
+    const call = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY as string },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: contents, generationConfig: action === "reply" ? {} : { responseMimeType: "application/json" } }),
     });
-    if (!r.ok) return NextResponse.json({ error: "The AI provider returned an error. Try again." }, { status: 502 });
+    let r = await call();
+    for (let i = 0; i < 3 && (r.status === 503 || r.status === 429); i++) { await new Promise((ok) => setTimeout(ok, 900 * (i + 1))); r = await call(); }
+    if (!r.ok) { console.error("Gemini error", r.status, (await r.text()).slice(0, 300)); return NextResponse.json({ error: r.status === 503 || r.status === 429 ? "The AI provider is busy right now. Please try again in a moment." : "The AI provider returned an error. Try again." }, { status: 502 }); }
     const j = await r.json();
     const text: string = j.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
     await sb.from("usage_events").insert({ user_id: user.id, kind: "ai" });
