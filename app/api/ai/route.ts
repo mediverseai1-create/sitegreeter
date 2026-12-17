@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     score: `Score this lead from 0-100 for sales readiness. Respond ONLY as JSON {"score":number,"reason":string}.`,
     summarize: `Summarize this conversation in 2-3 sentences and list next steps. Respond ONLY as JSON {"summary":string,"next_steps":string[]}.`,
   }[action];
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
