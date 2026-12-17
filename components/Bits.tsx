@@ -34,7 +34,7 @@ export function ChatMock() {
     <div className="grad rounded-2xl p-6 w-full max-w-lg">
       <div className="card overflow-hidden text-sm">
         <div className="bg-mist h-44 flex justify-center items-end"><Portrait className="h-44" shirt="#6558ff" /></div>
-        <div className="p-4 space-y-3"><p className="bg-mist rounded-xl p-3 mr-10">Returning visit detected. Evaluating plans for a sales team?</p><p className="bg-brand text-white rounded-xl p-3 ml-10">Eight reps, high web traffic.</p><p className="rounded-xl p-3 bg-mint text-ink font-semibold">Decision: propose a meeting, Thursday 10:00.</p></div>
+        <div className="p-4 space-y-3"><p className="bg-mist rounded-xl p-3 mr-10">Evaluating plans for a sales team?</p><p className="bg-brand text-white rounded-xl p-3 ml-10">Eight reps, high web traffic.</p><p className="rounded-xl p-3 bg-mint text-ink font-semibold">Decision: propose a meeting, Thursday 10:00.</p></div>
       </div>
     </div>
   );

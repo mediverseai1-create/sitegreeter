@@ -4,10 +4,10 @@ import { CTABand, EmailCapture, Consent } from "@/components/Bits";
 import { Mock } from "@/components/Mocks";
 export const metadata = { title: "Platform" };
 const steps: [string, string, string[]][] = [
-  ["Context", "Give Gia the facts, offers and qualification criteria that define your business, so every answer starts from approved ground truth.", ["Approved facts and sources", "Ideal customer profile rules", "Segment definitions"]],
+  ["Context", "Give Gia the guidance, offers and availability that define your business, so every answer starts from your own ground truth.", ["Playbook guidance you write", "Offers matched to pages", "Availability for meetings"]],
   ["Onboarding", "Set tone and goals, then test Gia against realistic buyer scenarios before she handles live demand.", ["Guided setup", "Brand voice controls", "Scenario testing in the Assistant"]],
   ["Guidance", "Playbooks decide what Gia says, what she never says and when she hands off to a person.", ["Per-segment playbooks", "Approved facts only", "Escalation rules"]],
-  ["Actions", "Converse, draft follow-up, select offers and propose meetings, each governed by routing rules you control.", ["Owner and territory routing", "Frequency controls", "Handoff with full context"]],
+  ["Actions", "Converse, draft follow-up, show offers and book meetings, each controlled from your dashboard.", ["Chat widget on your site", "Booking page and offers", "AI follow-up drafts"]],
   ["Optimization", "Review decisions, scores and outcomes, then refine guidance based on what converted.", ["Searchable history", "AI summaries and next steps", "Usage against plan"]],
 ];
 export default function Platform() {

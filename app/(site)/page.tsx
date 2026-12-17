@@ -5,8 +5,8 @@ import { Funnel, Portrait } from "@/components/Art";
 
 const levers: [string, string][] = [
   ["Pipeline velocity", "Speed to lead drops from hours to seconds because the engine responds at the moment of intent."],
-  ["Cost per qualified meeting", "Low-fit traffic is handled automatically, so your reps spend time only on accounts that match."],
-  ["Coverage", "Every session is analyzed, including nights, weekends and regions without a seller on shift."],
+  ["Cost per qualified meeting", "Gia qualifies in the conversation, so your reps spend time on leads that are scored and summarized."],
+  ["Coverage", "Every conversation is answered, including nights, weekends and regions without a seller on shift."],
   ["Risk", "Answers come from approved sources, and every decision is stored with its reasoning."],
 ];
 export default function Home() {
@@ -55,7 +55,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-6 py-24 grid md:grid-cols-2 gap-14">
         <div className="md:sticky md:top-28 self-start"><ChatMock /></div>
-        <div>{[["Analyze", "Every session is scored on fit and intent, with the signals behind the score recorded."], ["Decide", "Playbooks you control determine what Gia says, what she avoids and when she escalates."], ["Automate", "Chat, follow-up and meeting proposals run without manual work, with full context at handoff."]].map(([t, d], i) => (
+        <div>{[["Analyze", "Every captured lead is scored from 0 to 100, with the rationale saved."], ["Decide", "Playbooks you control determine what Gia says, what she avoids and when she escalates."], ["Automate", "Chat, follow-up drafts and meeting booking run with little manual work, and full context travels with every lead."]].map(([t, d], i) => (
           <div key={t} className="border-l-4 border-brand pl-8 py-12 md:min-h-72"><p className="eyebrow !text-brand">0{i + 1}</p><h3 className="text-3xl font-bold mt-2">{t}</h3><p className="mt-4 text-lg">{d}</p></div>))}</div>
       </section>
 

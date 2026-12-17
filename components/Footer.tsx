@@ -3,7 +3,7 @@ import Logo from "./Logo";
 
 const cols: [string, [string, string][]][] = [
   ["Product", [["Gia for Marketing", "/gia-for-marketing"], ["Conversations", "/conversations"], ["Email", "/email"], ["Meetings", "/meetings"], ["Offers", "/offers"], ["Pricing", "/pricing"]]],
-  ["Solutions", [["Agentic Nurture", "/agentic-nurture"], ["Agentic Product-Led Growth", "/agentic-plg"], ["Platform", "/platform"], ["Outcomes", "/outcomes"]]],
+  ["Solutions", [["Agentic Nurture", "/agentic-nurture"], ["Platform", "/platform"], ["Outcomes", "/outcomes"]]],
   ["Company", [["About us", "/about"], ["Trust and security", "/trust"], ["ROI calculator", "/roi-calculator"]]],
   ["Account", [["Sign in", "/login"], ["Sign up", "/signup"]]],
   ["Legal", [["Privacy policy", "/privacy"], ["Terms of service", "/terms"]]],

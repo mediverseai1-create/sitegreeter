@@ -4,7 +4,7 @@ const Frame = ({ children }: { children: React.ReactNode }) => (
 );
 function Chat() {
   return (<Frame><div className="flex items-center gap-3 pb-3 border-b border-line"><div className="w-10 h-10 rounded-full grad overflow-hidden"><Portrait /></div><div><b>Gia</b><div className="text-xs text-body">Active on pricing page</div></div></div>
-    <div className="space-y-2 pt-3"><p className="bg-mist rounded-xl p-3 mr-12">Returning visit detected. Are you evaluating plans for a sales team?</p><p className="bg-brand text-white rounded-xl p-3 ml-12">Yes, eight reps. We need CRM-ready lead summaries.</p><p className="bg-mist rounded-xl p-3 mr-12">Growth fits that volume. Proposed time with an owner: Thursday, 10:00.</p></div></Frame>);
+    <div className="space-y-2 pt-3"><p className="bg-mist rounded-xl p-3 mr-12">Are you evaluating plans for a sales team?</p><p className="bg-brand text-white rounded-xl p-3 ml-12">Yes, eight reps. We need CRM-ready lead summaries.</p><p className="bg-mist rounded-xl p-3 mr-12">Growth fits that volume. Proposed time with an owner: Thursday, 10:00.</p></div></Frame>);
 }
 function Lead() {
   return (<Frame><div className="flex justify-between"><b>Decision record</b><span className="badge !py-1">Score 86</span></div>
